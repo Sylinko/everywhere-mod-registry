@@ -1,0 +1,81 @@
+{
+  "$schema": "./schemas/registry.schema.json",
+  "format": 1,
+  "id": "everywhere.official",
+  "sdkVersion": "1.0.0-beta.2",
+  "githubRepo": "Sylinko/everywhere-mod-registry",
+  "cnbRepo": "sylinko/everywhere-mod-registry",
+  "indexReleaseTag": "index",
+  "title": {
+    "en": "Everywhere Official Mod Registry",
+    "zh-Hans": "Everywhere 官方 Mod 源"
+  },
+  "description": {
+    "en": "Official signed mod repository for Everywhere, mirrored across GitHub Releases and CNB.",
+    "zh-Hans": "Everywhere 官方签名 Mod 仓库，提供 GitHub Releases 与 CNB 双源加速。"
+  },
+  "mirrors": [
+    "https://cnb.cool/sylinko/everywhere-mod-registry/-/releases/download/index/index.json"
+  ],
+  "metadata": {
+    "categories": {
+      "ai-providers": {
+        "title": {
+          "en": "AI Providers",
+          "zh-Hans": "模型与服务"
+        }
+      },
+      "appearance": {
+        "title": {
+          "en": "Appearance",
+          "zh-Hans": "外观与主题"
+        }
+      },
+      "automation": {
+        "title": {
+          "en": "Automation",
+          "zh-Hans": "自动化与工作流"
+        }
+      },
+      "integrations": {
+        "title": {
+          "en": "Integrations",
+          "zh-Hans": "第三方集成"
+        }
+      },
+      "tools": {
+        "title": {
+          "en": "Tools & Plugins",
+          "zh-Hans": "工具与插件"
+        }
+      },
+      "utilities": {
+        "title": {
+          "en": "Utilities",
+          "zh-Hans": "实用工具"
+        }
+      }
+    },
+    "labels": {
+      "official": {
+        "title": {
+          "en": "Official",
+          "zh-Hans": "官方"
+        }
+      },
+      "featured": {
+        "title": {
+          "en": "Featured",
+          "zh-Hans": "精选"
+        }
+      },
+      "experimental": {
+        "title": {
+          "en": "Experimental",
+          "zh-Hans": "实验性"
+        }
+      }
+    },
+    "sortKeys": {}
+  }
+}

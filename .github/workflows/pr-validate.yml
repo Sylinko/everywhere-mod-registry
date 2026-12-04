@@ -1,0 +1,52 @@
+name: Validate Mod Registry PR
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registry-pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate catalog, digests, and unsigned index
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Cache SDK and verified packages
+        uses: actions/cache@v6
+        with:
+          path: .cache
+          key: registry-cache-${{ runner.os }}-${{ hashFiles('registry.json', 'mods/**/mod.json') }}
+          restore-keys: |
+            registry-cache-${{ runner.os }}-
+
+      - name: Build and validate unsigned index
+        run: node scripts/build-registry.mjs --output dist --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload unsigned validation artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: unsigned-index-preview
+          path: |
+            dist/site/index.json
+            dist/publish-plan.json
+          if-no-files-found: error

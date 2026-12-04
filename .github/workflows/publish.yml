@@ -1,0 +1,94 @@
+name: Sign and Publish Mod Registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'registry.json'
+      - 'mods/**'
+      - 'schemas/**'
+      - 'scripts/**'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+    inputs:
+      skip_cnb:
+        description: 'Skip syncing releases and index.json to CNB mirror'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: registry-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Sign index and sync GitHub + CNB releases
+    runs-on: ubuntu-24.04
+    environment: registry-publish
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Cache SDK and verified packages
+        uses: actions/cache@v6
+        with:
+          path: .cache
+          key: registry-cache-${{ runner.os }}-${{ hashFiles('registry.json', 'mods/**/mod.json') }}
+          restore-keys: |
+            registry-cache-${{ runner.os }}-
+
+      - name: Build, sign, and publish registry
+        env:
+          SIGNING_PRIVATE_KEY_PEM: ${{ secrets.MOD_REGISTRY_SIGNING_PRIVATE_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          SKIP_CNB: ${{ inputs.skip_cnb || 'false' }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SIGNING_PRIVATE_KEY_PEM:-}" ]]; then
+            echo "::error::Secret MOD_REGISTRY_SIGNING_PRIVATE_KEY is required in environment 'registry-publish'."
+            exit 1
+          fi
+
+          KEY_FILE="$(mktemp "$RUNNER_TEMP/registry-signing.XXXXXX.pem")"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          printf '%s\n' "$SIGNING_PRIVATE_KEY_PEM" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          node scripts/build-registry.mjs \
+            --output dist \
+            --private-key "$KEY_FILE" \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+          if [[ "$SKIP_CNB" == "true" ]]; then
+            node scripts/publish-registry.mjs --plan dist/publish-plan.json --skip-cnb
+          else
+            node scripts/publish-registry.mjs --plan dist/publish-plan.json
+          fi
+
+      - name: Upload signed index artifact
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: signed-registry-index
+          path: |
+            dist/site/index.json
+            dist/publish-plan.json
+          if-no-files-found: error

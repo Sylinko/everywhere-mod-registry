@@ -1,0 +1,8 @@
+# Protect registry configuration, tooling, CI workflows, and reserved brand namespaces.
+# Replace or expand handles with your GitHub organization team once created (e.g. @Sylinko/maintainers).
+/registry.json @DearVa
+/schemas/ @DearVa
+/scripts/ @DearVa
+/.github/ @DearVa
+/mods/everywhere* @DearVa
+/mods/*sylinko* @DearVa
