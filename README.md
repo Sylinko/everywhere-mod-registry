@@ -44,11 +44,9 @@ Declarative catalog and release-mirror automation for the **Everywhere** officia
 
 4. Respect [`TRADEMARK.md`](https://github.com/Sylinko/Everywhere/blob/main/TRADEMARK.md): third-party mods must not use `everywhere` (or any `everywhere.`, `everywhere-`, or `everywhere_` prefix) or any identifier containing `sylinko` in any position.
 
-## Official Signing Public Key
+## Official Mod Registry Metadata
 
-Configure the ECDSA P-256 public key generated for this registry in `Sylinko/Everywhere` (Actions Variables `OFFICIAL_MOD_SOURCE_URL`, `OFFICIAL_MOD_SOURCE_MIRRORS`, `OFFICIAL_MOD_SOURCE_PUBLIC_KEY`) and record the public fingerprint below before the first production release:
-
-- **Public Key**: `TBD (run Everywhere.Modding.Sdk keygen offline)`
+- **Public Key**: `ecdsa-p256:MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAlgoMGN5pYww1yECXqjJWYUsrGzy+yKm8NzfQEVkpX+dbQEUjjXR7RQhXQ1edydLxSNZGs8QCuyliIbhPDpgdg==`
 - **Primary Index URL**: `https://github.com/Sylinko/everywhere-mod-registry/releases/download/index/index.json`
 - **Mirror Index URLs**: `https://cnb.cool/sylinko/everywhere-mod-registry/-/releases/download/index/index.json`
 
