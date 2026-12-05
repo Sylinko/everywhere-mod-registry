@@ -43,6 +43,12 @@
           "zh-Hans": "第三方集成"
         }
       },
+      "search": {
+        "title": {
+          "en": "Search",
+          "zh-Hans": "搜索"
+        }
+      },
       "tools": {
         "title": {
           "en": "Tools & Plugins",
