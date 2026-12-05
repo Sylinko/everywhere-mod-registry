@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "everywhere.websearch.parallel",
+  "category": "search",
+  "labels": [
+    "official"
+  ],
+  "keywords": [
+    "web-search",
+    "parallel",
+    "mcp",
+    "search"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sourceUrl": "https://github.com/Sylinko/everywhere-mods/releases/download/mod%2Feverywhere.websearch.parallel%2Fv1.0.0/everywhere.websearch.parallel-1.0.0.zip",
+      "sha256": "0f5e609ed43a80f002d14dc24c8b38bb8c839ad6d5c5b99395454e83b03cb1d5",
+      "publishedAt": 1796454651,
+      "channels": [
+        "stable"
+      ]
+    }
+  ]
+}

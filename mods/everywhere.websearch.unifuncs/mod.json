@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "everywhere.websearch.unifuncs",
+  "category": "search",
+  "labels": [
+    "official"
+  ],
+  "keywords": [
+    "web-search",
+    "unifuncs",
+    "search"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sourceUrl": "https://github.com/Sylinko/everywhere-mods/releases/download/mod%2Feverywhere.websearch.unifuncs%2Fv1.0.0/everywhere.websearch.unifuncs-1.0.0.zip",
+      "sha256": "e82bc584fbe9b25df519ad5c9b2efaee0440b8bc24c3981847fc4c25d4c9da34",
+      "publishedAt": 1796454662,
+      "channels": [
+        "stable"
+      ]
+    }
+  ]
+}
