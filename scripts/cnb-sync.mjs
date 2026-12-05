@@ -377,11 +377,24 @@ export async function uploadAssetToCnbRelease({
   return { status: "uploaded", url: expectedUrl };
 }
 
-export async function verifyAnonymousSha256WithRetry(url, options, retryDelayMs = 1000) {
-  const first = await verifyAnonymousAssetSha256(url, options);
-  if (first.ok) return first;
-  if (retryDelayMs > 0) {
-    await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+function isTransientVerificationFailure(result) {
+  if (!result || result.ok) return false;
+  if (typeof result.status === "number") {
+    return result.status === 404 || result.status === 429 || result.status >= 500;
   }
-  return verifyAnonymousAssetSha256(url, options);
+  return !result.actualSha256 && result.actualSize === undefined;
+}
+
+export async function verifyAnonymousSha256WithRetry(url, options, retryDelayMs = 1000, maxAttempts = 5) {
+  let lastResult;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    lastResult = await verifyAnonymousAssetSha256(url, options);
+    if (lastResult.ok || !isTransientVerificationFailure(lastResult) || attempt === maxAttempts) {
+      return lastResult;
+    }
+    if (retryDelayMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, retryDelayMs * attempt));
+    }
+  }
+  return lastResult;
 }

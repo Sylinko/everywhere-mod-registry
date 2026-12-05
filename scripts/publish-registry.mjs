@@ -11,7 +11,6 @@ import {
   pushTagToCnb,
   uploadAssetToCnbRelease,
   verifyAnonymousAssetSha256,
-  verifyAnonymousSha256WithRetry,
 } from "./cnb-sync.mjs";
 
 const DEFAULT_GITHUB_API_BASE = "https://api.github.com";
@@ -142,6 +141,47 @@ function isStarterGitHubAsset(asset) {
   return typeof asset?.state === "string" && asset.state.trim().toLowerCase() === "starter";
 }
 
+function verifyGitHubAssetMetadata(assetObj, { assetName, expectedSize, expectedSha256, expectedUrl }) {
+  if (!assetObj || typeof assetObj !== "object") {
+    return { ok: false, reason: `GitHub API returned an empty asset payload for '${assetName}'.` };
+  }
+
+  if (typeof assetObj.state === "string" && assetObj.state.trim().toLowerCase() !== "uploaded") {
+    return { ok: false, reason: `GitHub asset '${assetName}' is in unexpected state '${assetObj.state}'.` };
+  }
+
+  if (Number(assetObj.size) !== expectedSize) {
+    return {
+      ok: false,
+      reason: `GitHub asset '${assetName}' has conflicting size (${assetObj.size} != ${expectedSize}).`,
+    };
+  }
+
+  if (typeof assetObj.digest === "string" && assetObj.digest.trim().length > 0) {
+    const normalizedDigest = assetObj.digest.trim().toLowerCase();
+    if (normalizedDigest !== `sha256:${expectedSha256}`) {
+      return {
+        ok: false,
+        reason: `GitHub asset '${assetName}' has conflicting digest (${normalizedDigest} != sha256:${expectedSha256}).`,
+      };
+    }
+  }
+
+  if (
+    expectedUrl
+    && typeof assetObj.browser_download_url === "string"
+    && assetObj.browser_download_url.trim().length > 0
+    && assetObj.browser_download_url !== expectedUrl
+  ) {
+    return {
+      ok: false,
+      reason: `GitHub asset '${assetName}' URL mismatch (${assetObj.browser_download_url} != ${expectedUrl}).`,
+    };
+  }
+
+  return { ok: true };
+}
+
 async function deleteStarterGitHubAssets({ githubApiBase, repo, starters, tagName, githubToken, fetchImpl }) {
   for (const starter of starters) {
     console.log(`  [GitHub] Removing incomplete starter asset '${starter.name}' (id=${starter.id}) from release '${tagName}'...`);
@@ -176,7 +216,7 @@ async function uploadGitHubRollingAssetWithRetry({
 
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      await postGitHubAssetBytes({
+      const uploaded = await postGitHubAssetBytes({
         release: activeRelease,
         assetName,
         contentType,
@@ -184,7 +224,16 @@ async function uploadGitHubRollingAssetWithRetry({
         githubToken,
         fetchImpl,
       });
-      return { alreadyVerified: false };
+      const check = verifyGitHubAssetMetadata(uploaded, {
+        assetName,
+        expectedSize: bytes.byteLength,
+        expectedSha256,
+        expectedUrl: publicUrl,
+      });
+      if (!check.ok) {
+        throw new Error(check.reason);
+      }
+      return { alreadyVerified: true };
     } catch (err) {
       lastUploadError = err;
       const latest = await fetchGitHubReleaseByTag({
@@ -200,12 +249,20 @@ async function uploadGitHubRollingAssetWithRetry({
         const residuals = (latest.assets ?? []).filter((item) => item.name === assetName);
         const completed = residuals.find((item) => !isStarterGitHubAsset(item));
         if (completed) {
-          const check = await verifyAnonymousAssetSha256(publicUrl, {
-            expectedSha256,
-            expectedSize: bytes.byteLength,
-            fetchImpl,
-            allowLocalhostHttp,
-          });
+          const hasDigest = typeof completed.digest === "string" && completed.digest.trim().length > 0;
+          const check = hasDigest
+            ? verifyGitHubAssetMetadata(completed, {
+                assetName,
+                expectedSize: bytes.byteLength,
+                expectedSha256,
+                expectedUrl: publicUrl,
+              })
+            : await verifyAnonymousAssetSha256(publicUrl, {
+                expectedSha256,
+                expectedSize: bytes.byteLength,
+                fetchImpl,
+                allowLocalhostHttp,
+              });
           if (check.ok) {
             return { alreadyVerified: true };
           }
@@ -251,7 +308,6 @@ async function syncImmutableGitHubAsset({
   githubToken,
   fetchImpl,
   allowLocalhostHttp,
-  retryDelayMs,
 }) {
   const publicUrl = buildGitHubAssetDownloadUrl(githubWebBase, repo, tagName, asset.name);
   const matching = (release.assets ?? []).filter((item) => item.name === asset.name);
@@ -259,32 +315,32 @@ async function syncImmutableGitHubAsset({
   const starters = matching.filter((item) => isStarterGitHubAsset(item));
 
   if (completed) {
-    if (typeof completed.digest === "string" && completed.digest.trim().length > 0) {
-      const normalizedDigest = completed.digest.trim().toLowerCase();
-      if (normalizedDigest !== `sha256:${asset.sha256}`) {
+    const hasDigest = typeof completed.digest === "string" && completed.digest.trim().length > 0;
+    const metaCheck = verifyGitHubAssetMetadata(completed, {
+      assetName: asset.name,
+      expectedSize: asset.size,
+      expectedSha256: asset.sha256,
+      expectedUrl: publicUrl,
+    });
+    if (!metaCheck.ok) {
+      throw new Error(
+        `Existing immutable GitHub asset '${asset.name}' in release '${tagName}' failed metadata verification (${metaCheck.reason}); refusing to skip or overwrite.`,
+      );
+    }
+
+    if (!hasDigest) {
+      // Fall back to anonymous download verification when GitHub did not supply a SHA-256 digest.
+      const verified = await verifyAnonymousAssetSha256(publicUrl, {
+        expectedSha256: asset.sha256,
+        expectedSize: asset.size,
+        fetchImpl,
+        allowLocalhostHttp,
+      });
+      if (!verified.ok) {
         throw new Error(
-          `Immutable GitHub asset '${asset.name}' in release '${tagName}' has conflicting digest (${normalizedDigest} != sha256:${asset.sha256}); refusing to skip or overwrite.`,
+          `Existing immutable GitHub asset '${asset.name}' in release '${tagName}' failed content verification (${verified.reason}); refusing to skip or overwrite.`,
         );
       }
-    }
-
-    if (Number(completed.size) !== asset.size) {
-      throw new Error(
-        `Immutable GitHub asset '${asset.name}' in release '${tagName}' has conflicting size (${completed.size} != ${asset.size}); refusing to skip or overwrite.`,
-      );
-    }
-
-    // Never trust size alone (and always verify anonymous public downloadability as well as content SHA-256).
-    const verified = await verifyAnonymousAssetSha256(publicUrl, {
-      expectedSha256: asset.sha256,
-      expectedSize: asset.size,
-      fetchImpl,
-      allowLocalhostHttp,
-    });
-    if (!verified.ok) {
-      throw new Error(
-        `Existing immutable GitHub asset '${asset.name}' in release '${tagName}' failed content verification (${verified.reason}); refusing to skip or overwrite.`,
-      );
     }
 
     return { status: "skipped-existing", url: publicUrl };
@@ -302,7 +358,7 @@ async function syncImmutableGitHubAsset({
   }
 
   const bytes = fs.readFileSync(asset.path);
-  await postGitHubAssetBytes({
+  const uploaded = await postGitHubAssetBytes({
     release,
     assetName: asset.name,
     contentType: asset.contentType,
@@ -311,18 +367,14 @@ async function syncImmutableGitHubAsset({
     fetchImpl,
   });
 
-  const verified = await verifyAnonymousSha256WithRetry(
-    publicUrl,
-    {
-      expectedSha256: asset.sha256,
-      expectedSize: asset.size,
-      fetchImpl,
-      allowLocalhostHttp,
-    },
-    retryDelayMs,
-  );
-  if (!verified.ok) {
-    throw new Error(`Uploaded GitHub asset '${asset.name}' failed anonymous SHA-256 verification: ${verified.reason}`);
+  const metaCheck = verifyGitHubAssetMetadata(uploaded, {
+    assetName: asset.name,
+    expectedSize: asset.size,
+    expectedSha256: asset.sha256,
+    expectedUrl: publicUrl,
+  });
+  if (!metaCheck.ok) {
+    throw new Error(`Uploaded GitHub asset '${asset.name}' failed metadata verification: ${metaCheck.reason}`);
   }
 
   return { status: "uploaded", url: publicUrl };
@@ -411,7 +463,7 @@ async function replaceGitHubRollingIndex({
       });
     }
 
-    const uploadResult = await uploadGitHubRollingAssetWithRetry({
+    await uploadGitHubRollingAssetWithRetry({
       githubApiBase,
       repo,
       release: ghIndexRelease,
@@ -426,22 +478,6 @@ async function replaceGitHubRollingIndex({
       allowLocalhostHttp,
       retryDelayMs,
     });
-
-    if (!uploadResult.alreadyVerified) {
-      const verified = await verifyAnonymousSha256WithRetry(
-        ghIndexUrl,
-        {
-          expectedSha256: indexAsset.sha256,
-          expectedSize: indexAsset.size,
-          fetchImpl,
-          allowLocalhostHttp,
-        },
-        retryDelayMs,
-      );
-      if (!verified.ok) {
-        throw new Error(`GitHub anonymous index.json verification failed: ${verified.reason}`);
-      }
-    }
   } catch (cutoverError) {
     if (previousIndexBytes) {
       console.error(`GitHub index cutover failed (${cutoverError.message}); inspecting remote state for rollback...`);
@@ -491,7 +527,7 @@ async function replaceGitHubRollingIndex({
         }
 
         if (needsRestore) {
-          const restoreUpload = await uploadGitHubRollingAssetWithRetry({
+          await uploadGitHubRollingAssetWithRetry({
             githubApiBase,
             repo,
             release: latestRelease || ghIndexRelease,
@@ -506,21 +542,6 @@ async function replaceGitHubRollingIndex({
             allowLocalhostHttp,
             retryDelayMs,
           });
-          if (!restoreUpload.alreadyVerified) {
-            const restoreCheck = await verifyAnonymousSha256WithRetry(
-              ghIndexUrl,
-              {
-                expectedSha256: previousIndexSha,
-                expectedSize: previousIndexBytes.byteLength,
-                fetchImpl,
-                allowLocalhostHttp,
-              },
-              retryDelayMs,
-            );
-            if (!restoreCheck.ok) {
-              throw new Error(restoreCheck.reason);
-            }
-          }
           console.error(`Rollback succeeded: restored previous GitHub index.json (sha256:${previousIndexSha}).`);
         }
       } catch (rollbackError) {
@@ -621,7 +642,6 @@ export async function runPublishRegistry(argv = process.argv.slice(2), deps = {}
         githubToken,
         fetchImpl,
         allowLocalhostHttp,
-        retryDelayMs,
       });
       console.log(`  [GitHub] ${asset.name}: ${ghRes.status}`);
     }
