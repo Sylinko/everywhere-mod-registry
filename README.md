@@ -2,6 +2,11 @@
 
 Declarative catalog and release-mirror automation for the **Everywhere** official mod repository, served symmetrically over **GitHub Releases** and **CNB (`cnb.cool`)** with ECDSA P-256 index and artifact signatures.
 
+> [!NOTE]
+> **Declarative Index Only**: This repository stores only published mod manifests (`mods/<mod-id>/mod.json`) and generates the signed official `index.json`. It does **not** host mod source code or accept bug reports / feature requests.
+> - **Want source hosting, community showcase, AI mod builder prompts, or to request a mod?** Visit [`Sylinko/everywhere-mods`](https://github.com/Sylinko/everywhere-mods).
+> - **Prefer full independence?** Generate and sign your own `index.json` with `Everywhere.Modding.Sdk build-index` and host it anywhere over HTTPS — no PR or review required.
+
 ## Architecture Overview
 
 - **Pure declarative Git repo**: Git tracks only [`registry.json`](registry.json) and per-mod manifest definitions under `mods/<mod-id>/mod.json`. Mod `.zip` archives and extracted documentation assets are never committed to Git.

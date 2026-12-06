@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Mod Wishlist & Bug Reports (everywhere-mods)
+    url: https://github.com/Sylinko/everywhere-mods/issues/new/choose
+    about: Request a new mod, discuss community source submissions, or report a bug in an official/community mod.
+  - name: Everywhere App Issues & Discussions
+    url: https://github.com/Sylinko/Everywhere/issues
+    about: Report bugs or request features for the Everywhere desktop app or Modding SDK.
