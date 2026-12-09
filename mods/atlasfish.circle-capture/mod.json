@@ -13,9 +13,9 @@
   ],
   "versions": [
     {
-      "version": "0.4.0",
-      "sourceUrl": "https://github.com/atlasfish/circle-capture-for-everywhere/releases/download/v0.4.0/atlasfish.circle-capture-0.4.0.zip",
-      "sha256": "803941821d6b7ff202b540f152dc5b22271be0531f8b2f640a59096ffbd7779a",
+      "version": "0.4.1",
+      "sourceUrl": "https://github.com/atlasfish/circle-capture-for-everywhere/releases/download/v0.4.1/atlasfish.circle-capture-0.4.1.zip",
+      "sha256": "a32f48f12580def65be5f9056898c836689ed101419caaf64df6cb4939f5eafc",
       "channels": [
         "stable"
       ]
