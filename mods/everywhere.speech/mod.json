@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "everywhere.speech",
+  "category": "general",
+  "labels": [
+    "official"
+  ],
+  "keywords": [
+    "speech",
+    "asr",
+    "dictation",
+    "voice",
+    "microphone"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sourceUrl": "https://github.com/Sylinko/everywhere-mods/releases/download/mod%2Feverywhere.speech%2Fv1.0.0/everywhere.speech-1.0.0.zip",
+      "sha256": "5f477fc34f6ca878ab271f782fd696379ff3fb8c9f8ddbcf25813102acf85416",
+      "publishedAt": 1797049876,
+      "channels": [
+        "stable"
+      ]
+    }
+  ]
+}

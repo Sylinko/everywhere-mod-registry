@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "everywhere.openai-oauth",
+  "category": "ai-providers",
+  "labels": [
+    "official"
+  ],
+  "keywords": [
+    "openai",
+    "chatgpt",
+    "oauth",
+    "codex",
+    "ai-provider"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sourceUrl": "https://github.com/Sylinko/everywhere-mods/releases/download/mod%2Feverywhere.openai-oauth%2Fv1.0.0/everywhere.openai-oauth-1.0.0.zip",
+      "sha256": "5b1465f3082b69e5a8b1da6ba70cd4fad45f2216b4286e6c6a3d6e894c8a0f11",
+      "publishedAt": 1797049614,
+      "channels": [
+        "stable"
+      ]
+    }
+  ]
+}

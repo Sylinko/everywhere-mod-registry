@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "everywhere.speech.sherpa-onnx",
+  "category": "general",
+  "labels": [
+    "official"
+  ],
+  "keywords": [
+    "speech",
+    "asr",
+    "sherpa-onnx",
+    "zipformer",
+    "offline",
+    "punctuation"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sourceUrl": "https://github.com/Sylinko/everywhere-mods/releases/download/mod%2Feverywhere.speech.sherpa-onnx%2Fv1.0.0/everywhere.speech.sherpa-onnx-1.0.0.zip",
+      "sha256": "43b92c15f588b47752c697091f2e8f61a693419bb95a04a4642b400de7adf6c6",
+      "publishedAt": 1797049879,
+      "channels": [
+        "stable"
+      ]
+    }
+  ]
+}
