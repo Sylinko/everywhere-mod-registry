@@ -37,6 +37,12 @@
           "zh-Hans": "自动化与工作流"
         }
       },
+      "general": {
+        "title": {
+          "en": "General",
+          "zh-Hans": "通用"
+        }
+      },
       "integrations": {
         "title": {
           "en": "Integrations",
