@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "posyra.chatlet",
+  "category": "utilities",
+  "keywords": [
+    "chat bubble",
+    "floating window",
+    "selection",
+    "screenshot",
+    "quick actions",
+    "浮语",
+    "气泡",
+    "胶囊",
+    "划词",
+    "截图提问"
+  ],
+  "versions": [
+    {
+      "version": "1.1.0",
+      "sourceUrl": "https://github.com/Posyra/chatlet/releases/download/v1.1.0/posyra.chatlet-1.1.0.zip",
+      "sha256": "980ae403256e985f64ac988ecf438f0b344c21967d4acfff4f16734f6991a4f0",
+      "channels": [
+        "stable"
+      ],
+      "publishedAt": 1797364449,
+      "provenance": {
+        "type": "github-attestation-slsa-v1",
+        "repository": "Posyra/chatlet",
+        "commit": "022446edd77468c4c09e0ac78e766898b41a398a",
+        "workflow": ".github/workflows/release.yml",
+        "verifiedAt": 1797364474
+      }
+    }
+  ]
+}
