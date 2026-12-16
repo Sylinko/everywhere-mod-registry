@@ -15,6 +15,14 @@
     "贴图",
     "剪贴板"
   ],
+  "autoupdate": {
+    "provider": "github-release",
+    "repo": "Posyra/framelet",
+    "assetPattern": "^posyra\\.framelet-(.+)\\.zip$",
+    "workflow": ".github/workflows/release.yml",
+    "channel": "stable",
+    "includePrerelease": false
+  },
   "versions": [
     {
       "version": "1.4.0",

@@ -14,6 +14,14 @@
     "划词",
     "截图提问"
   ],
+  "autoupdate": {
+    "provider": "github-release",
+    "repo": "Posyra/chatlet",
+    "assetPattern": "^posyra\\.chatlet-(.+)\\.zip$",
+    "workflow": ".github/workflows/release.yml",
+    "channel": "stable",
+    "includePrerelease": false
+  },
   "versions": [
     {
       "version": "1.1.0",

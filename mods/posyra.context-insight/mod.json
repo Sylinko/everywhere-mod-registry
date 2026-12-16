@@ -12,6 +12,14 @@
     "用量",
     "时间线"
   ],
+  "autoupdate": {
+    "provider": "github-release",
+    "repo": "Posyra/context-insight",
+    "assetPattern": "^posyra\\.context-insight-(.+)\\.zip$",
+    "workflow": ".github/workflows/release.yml",
+    "channel": "stable",
+    "includePrerelease": false
+  },
   "versions": [
     {
       "version": "1.3.0",
