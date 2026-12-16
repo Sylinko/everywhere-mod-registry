@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "posyra.context-insight",
+  "category": "tools",
+  "keywords": [
+    "context window",
+    "token usage",
+    "timeline",
+    "statistics",
+    "上下文洞察",
+    "词元",
+    "用量",
+    "时间线"
+  ],
+  "versions": [
+    {
+      "version": "1.3.0",
+      "sourceUrl": "https://github.com/Posyra/context-insight/releases/download/v1.3.0/posyra.context-insight-1.3.0.zip",
+      "sha256": "00644f810095da30d7c2494c17fd50ab4e62d8876336d2adc478ca88ad857161",
+      "channels": [
+        "stable"
+      ],
+      "publishedAt": 1797362329,
+      "provenance": {
+        "type": "github-attestation-slsa-v1",
+        "repository": "Posyra/context-insight",
+        "commit": "53b48a79b1ee6226cdb9a263aab950cd94e5c8e5",
+        "workflow": ".github/workflows/release.yml",
+        "verifiedAt": 1797362433
+      }
+    }
+  ]
+}
