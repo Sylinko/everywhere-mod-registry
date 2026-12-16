@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "makitoid.slide-review",
+  "category": "utilities",
+  "keywords": [
+    "slides",
+    "html",
+    "ppt",
+    "presentation",
+    "review",
+    "annotate",
+    "speaker notes",
+    "human-led-ppt",
+    "幻灯片",
+    "演示文稿",
+    "审阅",
+    "批注",
+    "演讲者备注"
+  ],
+  "versions": [
+    {
+      "version": "0.3.1",
+      "sourceUrl": "https://github.com/Makitoid/slide-review-for-everywhere/releases/download/v0.3.1/makitoid.slide-review-0.3.1.zip",
+      "sha256": "0faaaa0a91362f7dedd39359cd7510cabb7f3bb0144d3ef2ce3ea1d7019f0171",
+      "channels": [
+        "stable"
+      ],
+      "publishedAt": 1797409302
+    }
+  ]
+}
