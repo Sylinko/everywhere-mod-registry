@@ -18,6 +18,6 @@ Three distribution paths / 三条分发路径：
 - [ ] Mod ID is author-scoped lowercase (`^[a-z0-9]+(?:[._-][a-z0-9]+)*$`) and does **not** use reserved prefixes (`everywhere`, `sylinko`) or reserved Everywhere/Sylinko/Evy brand artwork / 未使用保留前缀或官方品牌素材
 - [ ] `versions[].sourceUrl` points to an immutable `https://` release `.zip` archive with a matching lowercase 64-hex `sha256` / 指向不可变 HTTPS Release `.zip` 且 `sha256` 匹配
 - [ ] Existing safe versions in `versions[]` are preserved (append new versions rather than overwriting history, enabling user rollback) / 保留历史安全版本以便回滚
-- [ ] Icon (if included in the archive) is `<= 32 KiB` / 图标文件不超过 32 KiB
+- [ ] Icon (if included in the archive) is `<= 128 KiB` / 图标文件不超过 128 KiB
 - [ ] Tested locally with Everywhere or `Everywhere.Modding.Sdk` (and CI `pr-validate` passes) / 已本地验证且 `pr-validate` 通过
 - [ ] *(Recommended / 推荐)* Built with GitHub Actions + SLSA Build Provenance (`actions/attest-build-provenance`); see [`docs/autoupdate-and-provenance.md`](../docs/autoupdate-and-provenance.md)
