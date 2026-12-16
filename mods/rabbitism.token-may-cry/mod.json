@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "rabbitism.token-may-cry",
+  "category": "appearance",
+  "keywords": [
+    "token",
+    "token usage",
+    "stylish rank",
+    "gamification",
+    "token counter",
+    "just for fun",
+    "纯属娱乐",
+    "整活",
+    "评分",
+    "聊天"
+  ],
+  "versions": [
+    {
+      "version": "1.2.2",
+      "sourceUrl": "https://github.com/rabbitism/token-may-cry/releases/download/v1.2.2/rabbitism.token-may-cry-1.2.2.zip",
+      "sha256": "85df2e35220eb6d8e60ba9ab95a90f80e5dd4eb68f3e5e35e7a9dca53d4c6093",
+      "channels": [
+        "stable"
+      ],
+      "publishedAt": 1797430305
+    }
+  ]
+}
