@@ -18,13 +18,26 @@
   },
   "versions": [
     {
+      "version": "1.0.10",
+      "sourceUrl": "https://github.com/Requiem-OvO/EverywhereMod-Outlook/releases/download/v1.0.10/io.github.requiem-ovo.outlook-1.0.10.zip",
+      "sha256": "cf46128f2d4e11376a1a19d4f54b190bea724c6cb8e5a2e75e21b9e4d0996947",
+      "publishedAt": 1797522550,
+      "channels": [
+        "stable"
+      ],
+      "provenance": {
+        "type": "github-attestation-slsa-v1",
+        "repository": "Requiem-OvO/EverywhereMod-Outlook",
+        "commit": "c237a33f5fd916f541423ecf7e09e09ce7a6ee40",
+        "workflow": ".github/workflows/build-release.yml",
+        "verifiedAt": 1797531483
+      }
+    },
+    {
       "version": "1.0.9",
       "sourceUrl": "https://github.com/Requiem-OvO/EverywhereMod-Outlook/releases/download/v1.0.9/io.github.requiem-ovo.outlook-1.0.9.zip",
       "sha256": "40d075ca8c75402dd7ad279dd289b8611d3a2391f49eaa0df2885315cde7cc8f",
       "publishedAt": 1797434023,
-      "channels": [
-        "stable"
-      ],
       "provenance": {
         "type": "github-attestation-slsa-v1",
         "repository": "Requiem-OvO/EverywhereMod-Outlook",
