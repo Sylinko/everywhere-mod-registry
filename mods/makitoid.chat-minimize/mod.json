@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "makitoid.chat-minimize",
+  "category": "appearance",
+  "versions": [
+    {
+      "version": "0.1.1",
+      "sourceUrl": "https://github.com/Makitoid/everywhere-chat-minimize/releases/download/v0.1.1/makitoid.chat-minimize-0.1.1.zip",
+      "sha256": "759b526ea611ea984e759da28718119c4c00aa5259b22a22d139cc09fd6b4ff6",
+      "channels": ["stable"],
+      "provenance": {
+        "type": "github-attestation-slsa-v1",
+        "repository": "Makitoid/everywhere-chat-minimize",
+        "commit": "0287483cd78df537a0adb320626df62cf4ae6756",
+        "workflow": ".github/workflows/build-release.yml",
+        "verifiedAt": 1797497475
+      }
+    }
+  ]
+}
