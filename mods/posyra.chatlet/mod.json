@@ -24,12 +24,25 @@
   },
   "versions": [
     {
-      "version": "1.1.0",
-      "sourceUrl": "https://github.com/Posyra/chatlet/releases/download/v1.1.0/posyra.chatlet-1.1.0.zip",
-      "sha256": "980ae403256e985f64ac988ecf438f0b344c21967d4acfff4f16734f6991a4f0",
+      "version": "1.1.2",
+      "sourceUrl": "https://github.com/Posyra/chatlet/releases/download/v1.1.2/posyra.chatlet-1.1.2.zip",
+      "sha256": "2553938f35c7fc613da4e4f7c1778ed15af3954f98b323fdebbe35200d01cb24",
+      "publishedAt": 1797442212,
       "channels": [
         "stable"
       ],
+      "provenance": {
+        "type": "github-attestation-slsa-v1",
+        "repository": "Posyra/chatlet",
+        "commit": "f3ec2c45396e260c981002a116cbeae3dfe8194a",
+        "workflow": ".github/workflows/release.yml",
+        "verifiedAt": 1797490121
+      }
+    },
+    {
+      "version": "1.1.0",
+      "sourceUrl": "https://github.com/Posyra/chatlet/releases/download/v1.1.0/posyra.chatlet-1.1.0.zip",
+      "sha256": "980ae403256e985f64ac988ecf438f0b344c21967d4acfff4f16734f6991a4f0",
       "publishedAt": 1797364449,
       "provenance": {
         "type": "github-attestation-slsa-v1",
