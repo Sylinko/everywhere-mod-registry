@@ -17,6 +17,14 @@
     "批注",
     "演讲者备注"
   ],
+  "autoupdate": {
+    "provider": "github-release",
+    "repo": "Makitoid/slide-review-for-everywhere",
+    "assetPattern": "^makitoid\\.slide-review-(.+)\\.zip$",
+    "workflow": ".github/workflows/build-release.yml",
+    "channel": "stable",
+    "includePrerelease": false
+  },
   "versions": [
     {
       "version": "0.3.1",
