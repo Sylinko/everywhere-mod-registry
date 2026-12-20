@@ -25,13 +25,26 @@
   },
   "versions": [
     {
+      "version": "1.5.0",
+      "sourceUrl": "https://github.com/Posyra/framelet/releases/download/v1.5.0/posyra.framelet-1.5.0.zip",
+      "sha256": "eafdaf468d42c3fc8f99f09e0bd44a893e212e314336e8a4419bee3f5c4a6339",
+      "publishedAt": 1797759044,
+      "channels": [
+        "stable"
+      ],
+      "provenance": {
+        "type": "github-attestation-slsa-v1",
+        "repository": "Posyra/framelet",
+        "commit": "6e06b8829527d6afca1b897d58dece097ba52f71",
+        "workflow": ".github/workflows/release.yml",
+        "verifiedAt": 1797788422
+      }
+    },
+    {
       "version": "1.4.2",
       "sourceUrl": "https://github.com/Posyra/framelet/releases/download/v1.4.2/posyra.framelet-1.4.2.zip",
       "sha256": "3e3d2b70353edc2cd34da9e03f8254fc6a10275c754fb5dde7a5c2f3fc6f17bc",
       "publishedAt": 1797445352,
-      "channels": [
-        "stable"
-      ],
       "provenance": {
         "type": "github-attestation-slsa-v1",
         "repository": "Posyra/framelet",
