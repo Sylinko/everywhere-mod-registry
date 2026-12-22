@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "makitoid.slash-context",
+  "category": "tools",
+  "keywords": [
+    "slash",
+    "slash commands",
+    "skills",
+    "mcp",
+    "composer",
+    "picker",
+    "context",
+    "技能",
+    "输入框",
+    "选择器",
+    "上下文"
+  ],
+  "versions": [
+    {
+      "version": "0.2.6",
+      "sourceUrl": "https://github.com/Makitoid/slash-context-for-everywhere/releases/download/v0.2.6/makitoid.slash-context-0.2.6.zip",
+      "sha256": "efbcd7aa38f92177f4fdcae3630d4b22d1a5ac00ec1cb26516a13bb306c25a3b",
+      "publishedAt": 1797942768,
+      "channels": [
+        "stable"
+      ],
+      "provenance": {
+        "type": "github-attestation-slsa-v1",
+        "repository": "Makitoid/slash-context-for-everywhere",
+        "commit": "ddfbbf8ee0968ed0b4718e1ed16e31592f7b2f95",
+        "workflow": ".github/workflows/build-release.yml",
+        "verifiedAt": 1797942768
+      }
+    }
+  ]
+}
