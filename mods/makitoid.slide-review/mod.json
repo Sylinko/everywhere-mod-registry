@@ -27,13 +27,26 @@
   },
   "versions": [
     {
+      "version": "0.4.1",
+      "sourceUrl": "https://github.com/Makitoid/slide-review-for-everywhere/releases/download/v0.4.1/makitoid.slide-review-0.4.1.zip",
+      "sha256": "8e5dc404786611a65b57b482a7f8aba56a9ba07f51c097e24305dc2f7af82ae0",
+      "publishedAt": 1797939565,
+      "channels": [
+        "stable"
+      ],
+      "provenance": {
+        "type": "github-attestation-slsa-v1",
+        "repository": "Makitoid/slide-review-for-everywhere",
+        "commit": "871539b33cc2db653110552b3e5ab46b40c6bb2b",
+        "workflow": ".github/workflows/build-release.yml",
+        "verifiedAt": 1797969175
+      }
+    },
+    {
       "version": "0.3.2",
       "sourceUrl": "https://github.com/Makitoid/slide-review-for-everywhere/releases/download/v0.3.2/makitoid.slide-review-0.3.2.zip",
       "sha256": "401bb1ee82320e61ee848aaf6f7229b6c44582a805a150851392b7372dd9b75d",
       "publishedAt": 1797496563,
-      "channels": [
-        "stable"
-      ],
       "provenance": {
         "type": "github-attestation-slsa-v1",
         "repository": "Makitoid/slide-review-for-everywhere",
