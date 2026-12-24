@@ -2,7 +2,7 @@
   "$schema": "./schemas/registry.schema.json",
   "format": 2,
   "id": "everywhere.official",
-  "sdkVersion": "1.0.0-beta.4",
+  "sdkVersion": "1.0.0-beta.5",
   "githubRepo": "Sylinko/everywhere-mod-registry",
   "cnbRepo": "sylinko/everywhere-mod-registry",
   "indexReleaseTag": "index",
@@ -79,6 +79,12 @@
         "title": {
           "en": "Official",
           "zh-Hans": "官方"
+        }
+      },
+      "community": {
+        "title": {
+          "en": "Community",
+          "zh-Hans": "社区"
         }
       },
       "featured": {
