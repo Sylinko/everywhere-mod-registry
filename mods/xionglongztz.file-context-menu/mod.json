@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "xionglongztz.file-context-menu",
+  "category": "utilities",
+  "labels": [
+    "community"
+  ],
+  "keywords": [
+    "context-menu",
+    "registry",
+    "file",
+    "chat",
+    "attachment",
+    "url-protocol"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sourceUrl": "https://github.com/Sylinko/everywhere-mods/releases/download/mod%2Fxionglongztz.file-context-menu%2Fv1.0.0/xionglongztz.file-context-menu-1.0.0.zip",
+      "sha256": "dc56c0f86abc895cef4eec402f9c242b17de3cf34de9a853e9326536d67bfed7",
+      "publishedAt": 1798112491,
+      "channels": [
+        "stable"
+      ]
+    }
+  ]
+}
