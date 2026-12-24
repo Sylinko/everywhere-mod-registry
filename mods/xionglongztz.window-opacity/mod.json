@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "xionglongztz.window-opacity",
+  "category": "appearance",
+  "labels": [
+    "community"
+  ],
+  "keywords": [
+    "window",
+    "opacity",
+    "transparent",
+    "blur",
+    "titlebar"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sourceUrl": "https://github.com/Sylinko/everywhere-mods/releases/download/mod%2Fxionglongztz.window-opacity%2Fv1.0.0/xionglongztz.window-opacity-1.0.0.zip",
+      "sha256": "8a34d6d50f1779257c395c96d1b09dee1ffd90e914403ab416edcdadc430f5ed",
+      "publishedAt": 1798112448,
+      "channels": [
+        "stable"
+      ]
+    }
+  ]
+}
