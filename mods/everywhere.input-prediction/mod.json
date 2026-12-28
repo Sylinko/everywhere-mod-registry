@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/mod.schema.json",
   "id": "everywhere.input-prediction",
-  "category": "productivity",
+  "category": "utilities",
   "labels": [
     "official"
   ],
