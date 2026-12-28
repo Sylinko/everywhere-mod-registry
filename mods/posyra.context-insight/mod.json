@@ -22,13 +22,26 @@
   },
   "versions": [
     {
+      "version": "1.5.0",
+      "sourceUrl": "https://github.com/Posyra/context-insight/releases/download/v1.5.0/posyra.context-insight-1.5.0.zip",
+      "sha256": "e251dca3ba64e5bc7252147bda956429646adc7b6ead210205e70336f873263d",
+      "publishedAt": 1798448005,
+      "channels": [
+        "stable"
+      ],
+      "provenance": {
+        "type": "github-attestation-slsa-v1",
+        "repository": "Posyra/context-insight",
+        "commit": "051097b579621018e77907376f629e94fb3d744d",
+        "workflow": ".github/workflows/release.yml",
+        "verifiedAt": 1798474496
+      }
+    },
+    {
       "version": "1.4.0",
       "sourceUrl": "https://github.com/Posyra/context-insight/releases/download/v1.4.0/posyra.context-insight-1.4.0.zip",
       "sha256": "3a496e9e247e1ebc2ab00bbf1b5161affd69185b510960c37bdcf82e9a41bf5a",
       "publishedAt": 1797755567,
-      "channels": [
-        "stable"
-      ],
       "provenance": {
         "type": "github-attestation-slsa-v1",
         "repository": "Posyra/context-insight",
