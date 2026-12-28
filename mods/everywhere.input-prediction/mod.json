@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/mod.schema.json",
+  "id": "everywhere.input-prediction",
+  "category": "productivity",
+  "labels": [
+    "official"
+  ],
+  "keywords": [
+    "chat",
+    "input-prediction",
+    "prediction",
+    "suggestion",
+    "autocomplete"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sourceUrl": "https://github.com/Sylinko/everywhere-mods/releases/download/mod%2Feverywhere.input-prediction%2Fv1.0.0/everywhere.input-prediction-1.0.0.zip",
+      "sha256": "5a6f10a8813af97060b4c7413b93e0169b528e711a863fffa887513b6055322f",
+      "publishedAt": 1798458931,
+      "channels": [
+        "stable"
+      ]
+    }
+  ]
+}
